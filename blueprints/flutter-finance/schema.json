@@ -1,0 +1,2622 @@
+{
+  "id": "flutter-finance",
+  "name": "Flutter Finance",
+  "description": "Flutter EMI/finance SaaS Blueprint derived from Kisti",
+  "schema": {
+    "models": [
+      {
+        "name": "audit_log",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "action",
+            "label": "action",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "by",
+            "label": "by",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "at",
+            "label": "at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "payload",
+            "label": "payload",
+            "field_type": "multiline",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "business",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "legacy_id",
+            "label": "legacy_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "name",
+            "label": "name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "owner_id",
+            "label": "owner_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "address",
+            "label": "address",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "logo_url",
+            "label": "logo_url",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "currency",
+            "label": "currency",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "archived_at",
+            "label": "archived_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "customer",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "loan",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "payment",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "report_cache",
+            "relation": "has_many",
+            "type": "",
+            "known_as": "business"
+          }
+        ]
+      },
+      {
+        "name": "customer",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "business_id",
+            "label": "business_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "customer_id",
+            "label": "customer_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "customer_uid",
+            "label": "customer_uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "name",
+            "label": "name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "phone",
+            "label": "phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "address",
+            "label": "address",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "nid_number",
+            "label": "nid_number",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "guarantor_name",
+            "label": "guarantor_name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "guarantor_phone",
+            "label": "guarantor_phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "notes",
+            "label": "notes",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "active_loans_count",
+            "label": "active_loans_count",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "int",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "total_outstanding",
+            "label": "total_outstanding",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "is_blacklisted",
+            "label": "is_blacklisted",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "updated_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 17,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "business",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "loan",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "customer_document",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "payment",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "customer_document",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "customer_id",
+            "label": "customer_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "business_id",
+            "label": "business_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "file_name",
+            "label": "file_name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "mime_type",
+            "label": "mime_type",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "storage_url",
+            "label": "storage_url",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "uploaded_at",
+            "label": "uploaded_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "customer",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "device",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "vendor_uid",
+            "label": "vendor_uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "auth_uid",
+            "label": "auth_uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "device_key",
+            "label": "device_key",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "push_token",
+            "label": "push_token",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "platform",
+            "label": "platform",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "app_version",
+            "label": "app_version",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "label",
+            "label": "label",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "last_seen_at",
+            "label": "last_seen_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "feature_flag",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "key",
+            "label": "key",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "enabled",
+            "label": "enabled",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "in_app_notification",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "title",
+            "label": "title",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "body",
+            "label": "body",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "read",
+            "label": "read",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "loan",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "loan_id",
+            "label": "loan_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "business_id",
+            "label": "business_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "customer_id",
+            "label": "customer_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "loan_status",
+            "label": "loan_status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "active",
+                "overdue",
+                "closed",
+                "defaulted"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "customer_name",
+            "label": "customer_name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "customer_phone",
+            "label": "customer_phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "item_name",
+            "label": "item_name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "item_description",
+            "label": "item_description",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "total_amount",
+            "label": "total_amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "down_payment",
+            "label": "down_payment",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "principal_amount",
+            "label": "principal_amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "interest_rate",
+            "label": "interest_rate",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "interest_type",
+            "label": "interest_type",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "flat",
+                "reducing",
+                "none"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "total_interest",
+            "label": "total_interest",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "grand_total",
+            "label": "grand_total",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 17,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "installment_type",
+            "label": "installment_type",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 18,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "daily",
+                "weekly",
+                "monthly"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "installment_count",
+            "label": "installment_count",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "int",
+            "description": "",
+            "serial": 19,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "installment_amount",
+            "label": "installment_amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 20,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "start_date",
+            "label": "start_date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 21,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "first_payment_date",
+            "label": "first_payment_date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 22,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "next_due_date",
+            "label": "next_due_date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 23,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "paid_installments",
+            "label": "paid_installments",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "int",
+            "description": "",
+            "serial": 24,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "remaining_installments",
+            "label": "remaining_installments",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "int",
+            "description": "",
+            "serial": 25,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "total_paid",
+            "label": "total_paid",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 26,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "total_outstanding",
+            "label": "total_outstanding",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 27,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "notes",
+            "label": "notes",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 28,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_by",
+            "label": "created_by",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 29,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 30,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "updated_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 31,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "closed_at",
+            "label": "closed_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 32,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "business",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "customer",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "loan_installment",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "payment",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "loan_installment",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "installment_id",
+            "label": "installment_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "loan_id",
+            "label": "loan_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "business_id",
+            "label": "business_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "installment_number",
+            "label": "installment_number",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "int",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "due_date",
+            "label": "due_date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "amount",
+            "label": "amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "paid_amount",
+            "label": "paid_amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "installment_status",
+            "label": "installment_status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "pending",
+                "dueToday",
+                "overdue",
+                "paid",
+                "partial"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "paid_at",
+            "label": "paid_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "payment_id",
+            "label": "payment_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "loan",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "payment",
+            "relation": "has_many",
+            "type": "",
+            "known_as": "loan_installment"
+          }
+        ]
+      },
+      {
+        "name": "payment",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "payment_id",
+            "label": "payment_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "loan_id",
+            "label": "loan_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "installment_id",
+            "label": "installment_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "vendor_id",
+            "label": "vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "business_id",
+            "label": "business_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "customer_id",
+            "label": "customer_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "customer_name",
+            "label": "customer_name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "amount",
+            "label": "amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "payment_method",
+            "label": "payment_method",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "cash",
+                "bkash",
+                "nagad",
+                "bank",
+                "other"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "payment_reference",
+            "label": "payment_reference",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "notes",
+            "label": "notes",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "recorded_by",
+            "label": "recorded_by",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "recorded_at",
+            "label": "recorded_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "is_verified",
+            "label": "is_verified",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "business",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "customer",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "loan",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "loan_installment",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "loan_installment"
+          }
+        ]
+      },
+      {
+        "name": "pro_access_request",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "vendor_uid",
+            "label": "vendor_uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "email",
+            "label": "email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "country_code",
+            "label": "country_code",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "city",
+            "label": "city",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "request_status",
+            "label": "request_status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "pending",
+                "approved",
+                "rejected"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "source",
+            "label": "source",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "updated_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "report_cache",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "business_id",
+            "label": "business_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "monthly_collected",
+            "label": "monthly_collected",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "overdue_amount",
+            "label": "overdue_amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "updated_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "tenant"
+          },
+          {
+            "model": "business",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "business"
+          }
+        ]
+      },
+      {
+        "name": "subscription_request",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "vendor_uid",
+            "label": "vendor_uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "submitted_by",
+            "label": "submitted_by",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "plan",
+            "label": "plan",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "payment_method",
+            "label": "payment_method",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "txn_id",
+            "label": "txn_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "amount_bdt",
+            "label": "amount_bdt",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "approved_at",
+            "label": "approved_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "tenant",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Tenant Name",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "logo",
+            "label": "Logo",
+            "field_type": "media",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Tenant Logo",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "owner_uid",
+            "label": "owner_uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "legacy_vendor_id",
+            "label": "legacy_vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "subscription_plan",
+            "label": "subscription_plan",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "free",
+                "pro",
+                "business"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "plan_expiry",
+            "label": "plan_expiry",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "vendor_profile",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "ownerProfile"
+          },
+          {
+            "model": "business",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "in_app_notification",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "device",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "subscription_request",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "feature_flag",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "pro_access_request",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "audit_log",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "report_cache",
+            "relation": "has_many",
+            "type": "",
+            "known_as": "tenant"
+          }
+        ]
+      },
+      {
+        "name": "users",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "email",
+            "label": "Email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "role",
+            "label": "Role",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "provider",
+            "label": "Provider",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "status",
+            "label": "Status",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "Created At",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "Updated At",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "vendor_profile",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "uid",
+            "label": "uid",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "phone",
+            "label": "phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "name",
+            "label": "name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "role",
+            "label": "role",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "vendor",
+                "customer"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "subscription_plan",
+            "label": "subscription_plan",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "free",
+                "pro",
+                "business"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "tenant_id",
+            "label": "tenant_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "photo_url",
+            "label": "photo_url",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "language",
+            "label": "language",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "shop_address",
+            "label": "shop_address",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "district",
+            "label": "district",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "upazila",
+            "label": "upazila",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "country_code",
+            "label": "country_code",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "city",
+            "label": "city",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "pro_request_email",
+            "label": "pro_request_email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "onboarding_profile_complete",
+            "label": "onboarding_profile_complete",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "onboarding_business_complete",
+            "label": "onboarding_business_complete",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "staff_vendor_id",
+            "label": "staff_vendor_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 17,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "staff_role",
+            "label": "staff_role",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 18,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "created_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 19,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "updated_at",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 20,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "shop_name",
+            "label": "shop_name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 21,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "tenant",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "ownerProfile"
+          }
+        ]
+      }
+    ]
+  }
+}

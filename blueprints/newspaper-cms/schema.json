@@ -1,0 +1,484 @@
+{
+  "id": "newspaper-cms",
+  "name": "Newspaper CMS",
+  "description": "Astro newspaper/blog CMS Blueprint derived from Chikly",
+  "schema": {
+    "models": [
+      {
+        "name": "ad_slot",
+        "fields": [
+          {
+            "identifier": "position",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "label": "position",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "fixed_list_elements": [
+                "sidebar_top",
+                "sidebar_bottom"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          },
+          {
+            "identifier": "title",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "title",
+            "serial": 2,
+            "parent_field": ""
+          },
+          {
+            "identifier": "body",
+            "field_type": "multiline",
+            "input_type": "string",
+            "label": "body",
+            "serial": 3,
+            "parent_field": ""
+          },
+          {
+            "identifier": "image",
+            "field_type": "media",
+            "input_type": "string",
+            "label": "image",
+            "serial": 4,
+            "parent_field": ""
+          },
+          {
+            "identifier": "link_url",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "link_url",
+            "serial": 5,
+            "parent_field": "",
+            "validation": {
+              "is_url": true
+            }
+          },
+          {
+            "identifier": "is_active",
+            "field_type": "boolean",
+            "input_type": "bool",
+            "label": "is_active",
+            "serial": 6,
+            "parent_field": ""
+          },
+          {
+            "identifier": "sort_order",
+            "field_type": "number",
+            "input_type": "int",
+            "label": "sort_order",
+            "serial": 7,
+            "parent_field": ""
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "category",
+        "fields": [
+          {
+            "identifier": "name",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "name",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "slug",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "slug",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "description",
+            "field_type": "multiline",
+            "input_type": "string",
+            "label": "description",
+            "serial": 3,
+            "parent_field": ""
+          },
+          {
+            "identifier": "sort_order",
+            "field_type": "number",
+            "input_type": "int",
+            "label": "sort_order",
+            "serial": 4,
+            "parent_field": ""
+          },
+          {
+            "identifier": "show_in_nav",
+            "field_type": "boolean",
+            "input_type": "bool",
+            "label": "show_in_nav",
+            "serial": 5,
+            "parent_field": ""
+          },
+          {
+            "identifier": "nav_group",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "label": "nav_group",
+            "serial": 6,
+            "parent_field": "",
+            "validation": {
+              "fixed_list_elements": [
+                "main",
+                "division",
+                "sidebar",
+                "footer"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "category",
+            "relation": "has_one",
+            "type": "forward",
+            "known_as": "parent_category"
+          },
+          {
+            "model": "post",
+            "relation": "has_many",
+            "type": "backward",
+            "known_as": "post_categories"
+          },
+          {
+            "model": "post",
+            "relation": "has_many",
+            "type": "backward",
+            "known_as": "primary_category"
+          }
+        ]
+      },
+      {
+        "name": "epaper",
+        "fields": [
+          {
+            "identifier": "issue_date",
+            "field_type": "date",
+            "input_type": "string",
+            "label": "issue_date",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "image",
+            "field_type": "media",
+            "input_type": "string",
+            "label": "image",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "title",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "title",
+            "serial": 3,
+            "parent_field": ""
+          },
+          {
+            "identifier": "publish_status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "label": "publish_status",
+            "serial": 4,
+            "parent_field": "",
+            "validation": {
+              "fixed_list_elements": [
+                "draft",
+                "published",
+                "archived"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "page",
+        "fields": [
+          {
+            "identifier": "title",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "title",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "slug",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "slug",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "body",
+            "field_type": "multiline",
+            "input_type": "string",
+            "label": "body",
+            "serial": 3,
+            "parent_field": ""
+          },
+          {
+            "identifier": "publish_status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "label": "publish_status",
+            "serial": 4,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "fixed_list_elements": [
+                "draft",
+                "published",
+                "archived"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          },
+          {
+            "identifier": "published_at",
+            "field_type": "date",
+            "input_type": "string",
+            "label": "published_at",
+            "serial": 5,
+            "parent_field": ""
+          },
+          {
+            "identifier": "featured_image",
+            "field_type": "media",
+            "input_type": "string",
+            "label": "featured_image",
+            "serial": 6,
+            "parent_field": ""
+          },
+          {
+            "identifier": "seo",
+            "field_type": "object",
+            "input_type": "object",
+            "label": "seo",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "title",
+                "field_type": "text",
+                "input_type": "string",
+                "label": "title",
+                "serial": 1,
+                "parent_field": "seo"
+              },
+              {
+                "identifier": "description",
+                "field_type": "multiline",
+                "input_type": "string",
+                "label": "description",
+                "serial": 2,
+                "parent_field": "seo"
+              },
+              {
+                "identifier": "og_image",
+                "field_type": "media",
+                "input_type": "string",
+                "label": "og_image",
+                "serial": 3,
+                "parent_field": "seo"
+              }
+            ]
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "post",
+        "fields": [
+          {
+            "identifier": "title",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "title",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "slug",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "slug",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "excerpt",
+            "field_type": "multiline",
+            "input_type": "string",
+            "label": "excerpt",
+            "serial": 3,
+            "parent_field": ""
+          },
+          {
+            "identifier": "body",
+            "field_type": "multiline",
+            "input_type": "string",
+            "label": "body",
+            "serial": 4,
+            "parent_field": ""
+          },
+          {
+            "identifier": "publish_status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "label": "publish_status",
+            "serial": 5,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "fixed_list_elements": [
+                "draft",
+                "published",
+                "archived"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          },
+          {
+            "identifier": "published_at",
+            "field_type": "date",
+            "input_type": "string",
+            "label": "published_at",
+            "serial": 6,
+            "parent_field": ""
+          },
+          {
+            "identifier": "author_name",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "author_name",
+            "serial": 7,
+            "parent_field": ""
+          },
+          {
+            "identifier": "featured_image",
+            "field_type": "media",
+            "input_type": "string",
+            "label": "featured_image",
+            "serial": 8,
+            "parent_field": ""
+          },
+          {
+            "identifier": "is_breaking_news",
+            "field_type": "boolean",
+            "input_type": "bool",
+            "label": "is_breaking_news",
+            "serial": 9,
+            "parent_field": ""
+          },
+          {
+            "identifier": "primary_category_slug",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "primary_category_slug",
+            "serial": 10,
+            "parent_field": ""
+          }
+        ],
+        "connections": [
+          {
+            "model": "category",
+            "relation": "has_many",
+            "type": "forward",
+            "known_as": "post_categories"
+          },
+          {
+            "model": "category",
+            "relation": "has_one",
+            "type": "forward",
+            "known_as": "primary_category"
+          }
+        ]
+      },
+      {
+        "name": "site_setting",
+        "single_page": true,
+        "fields": [
+          {
+            "identifier": "site_name",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "site_name",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "tagline",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "tagline",
+            "serial": 2,
+            "parent_field": ""
+          },
+          {
+            "identifier": "contact_email",
+            "field_type": "text",
+            "input_type": "string",
+            "label": "contact_email",
+            "serial": 3,
+            "parent_field": "",
+            "validation": {
+              "is_email": true
+            }
+          }
+        ],
+        "connections": []
+      }
+    ]
+  }
+}

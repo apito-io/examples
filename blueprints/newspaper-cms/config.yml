@@ -1,0 +1,8 @@
+name: "Newspaper CMS"
+slug: "newspaper-cms"
+description: "Astro newspaper/blog CMS Blueprint derived from Chikly"
+project_type: "general"
+version: "1.0.0"
+source_proof: "Chikly Newspaper"
+sdk: "javascript"
+editions: "Open Source, Free Cloud, Pro"

@@ -1,0 +1,201 @@
+{
+  "id": "mcp-saas",
+  "name": "MCP SaaS",
+  "description": "Clean shared-database SaaS Blueprint built with Apito MCP prompts",
+  "schema": {
+    "models": [
+      {
+        "name": "tenant",
+        "is_common_model": true,
+        "single_page": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "input_type": "string",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "slug",
+            "label": "Slug",
+            "field_type": "text",
+            "input_type": "string",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "plan",
+            "label": "Plan",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "serial": 3,
+            "parent_field": "",
+            "validation": {
+              "fixed_list_elements": [
+                "free",
+                "pro"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "product",
+        "is_common_model": false,
+        "single_page": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "input_type": "string",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "sku",
+            "label": "SKU",
+            "field_type": "text",
+            "input_type": "string",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "identifier": "price",
+            "label": "Price",
+            "field_type": "number",
+            "input_type": "double",
+            "serial": 3,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "stock",
+            "label": "Stock",
+            "field_type": "number",
+            "input_type": "int",
+            "serial": 4,
+            "parent_field": ""
+          }
+        ],
+        "connections": [
+          {
+            "model": "category",
+            "relation": "has_one",
+            "type": "forward",
+            "known_as": "category"
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "is_common_model": false,
+        "single_page": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "input_type": "string",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true
+            }
+          },
+          {
+            "identifier": "slug",
+            "label": "Slug",
+            "field_type": "text",
+            "input_type": "string",
+            "serial": 2,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "unique": true
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "product",
+            "relation": "has_many",
+            "type": "backward",
+            "known_as": "category"
+          }
+        ]
+      },
+      {
+        "name": "order",
+        "is_common_model": false,
+        "single_page": false,
+        "fields": [
+          {
+            "identifier": "status",
+            "label": "Status",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "serial": 1,
+            "parent_field": "",
+            "validation": {
+              "required": true,
+              "fixed_list_elements": [
+                "pending",
+                "paid",
+                "shipped",
+                "cancelled"
+              ],
+              "fixed_list_element_type": "string"
+            }
+          },
+          {
+            "identifier": "total",
+            "label": "Total",
+            "field_type": "number",
+            "input_type": "double",
+            "serial": 2,
+            "parent_field": ""
+          },
+          {
+            "identifier": "ordered_at",
+            "label": "Ordered At",
+            "field_type": "date",
+            "input_type": "string",
+            "serial": 3,
+            "parent_field": ""
+          }
+        ],
+        "connections": [
+          {
+            "model": "product",
+            "relation": "has_many",
+            "type": "forward",
+            "known_as": "items"
+          }
+        ]
+      }
+    ]
+  }
+}

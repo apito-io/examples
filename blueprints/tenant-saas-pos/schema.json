@@ -1,0 +1,4754 @@
+{
+  "id": "tenant-saas-pos",
+  "name": "Tenant SaaS POS",
+  "description": "Per-tenant separate-database SaaS/POS Blueprint derived from Rosna",
+  "schema": {
+    "models": [
+      {
+        "name": "addon",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "short_code",
+            "label": "Short Code",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "buy_price",
+            "label": "Buy Price",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "brand",
+            "label": "Brand",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "measure_unit",
+            "label": "Measure Unit",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "mmol/l",
+                "mg/L",
+                "mg%",
+                "mg/dL",
+                "U/L",
+                "gm/L",
+                "%/9m/dL"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "sell_price",
+            "label": "Sell Price",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "test_fahim",
+            "label": "test fahim",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "food",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "bank_account",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "account_number",
+            "label": "Account Number",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "bank_name",
+            "label": "Bank Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "branch_name",
+            "label": "Branch Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "routing_number",
+            "label": "Routing Number",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "balance",
+            "label": "Balance",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "address",
+            "label": "Address",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "division",
+                "label": "Division",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "address",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "district",
+                "label": "District",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "address",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "branch",
+                "label": "Branch",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "address",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "account_type",
+            "label": "Account Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "current",
+                "checking",
+                "savings",
+                "credit_card",
+                "investment",
+                "load",
+                "other"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "month_end_summary",
+            "label": "Month End Summary",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "starting_balance",
+                "label": "Starting Balance",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "int",
+                "description": "",
+                "serial": 2,
+                "parent_field": "month_end_summary",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "ending_balance",
+                "label": "Ending Balance",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "int",
+                "description": "",
+                "serial": 3,
+                "parent_field": "month_end_summary",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "date",
+                "label": "Date",
+                "field_type": "date",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 4,
+                "parent_field": "month_end_summary",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "last_month_balance",
+            "label": "Last Month Balance",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "is_primary_account",
+            "label": "Is Primary Account",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "ledger",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "chef",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "avatar",
+            "label": "Avatar",
+            "field_type": "media",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "email",
+            "label": "Email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "secret",
+            "label": "Secret",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": true,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "internal_role",
+            "label": "Internal Role",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "admin",
+                "manager",
+                "chef",
+                "receptionist",
+                "accountant",
+                "waiter"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "degrees",
+            "label": "Degrees",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "full_name",
+            "label": "Full Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "gender",
+            "label": "Gender",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "male",
+                "female",
+                "others"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "blood_group",
+            "label": "Blood Group",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "emergency_contact_relation",
+            "label": "Emergency Contact Relation",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "father",
+                "mother",
+                "sister",
+                "brother",
+                "spouse",
+                "others",
+                "son",
+                "daughter"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "emergency_contact_number",
+            "label": "Emergency Contact Number",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "salary",
+            "label": "Salary",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "chef_type",
+            "label": "Chef Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "insider",
+                "outsider"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "has_whatsapp",
+            "label": "Has Whatsapp",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "redirect_after_login",
+            "label": "Redirect After Login",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "foodOrder",
+                "ledgers"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "date_of_birth",
+            "label": "Date of Birth",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "customer",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "membership_no",
+            "label": "Membership No",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "customer_type",
+            "label": "Customer Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "regular",
+                "corporate",
+                "member",
+                "lifetime_member",
+                "special",
+                "casual",
+                "new"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "has_whatsapp",
+            "label": "Has Whatsapp",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "gender",
+            "label": "Gender",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "male",
+                "female",
+                "others"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "age",
+            "label": "Age",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "email",
+            "label": "Email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "date_of_birth",
+            "label": "Date of Birth",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "address",
+            "label": "Address",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "district",
+                "label": "District",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "division",
+                "label": "Division",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "full_address",
+                "label": "Full Address",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "address",
+                "sub_field_info": []
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_discount_percentage",
+            "label": "Default Discount Percentage",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "membership_date",
+            "label": "Membership Date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "food_order",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "employee",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "avatar",
+            "label": "Avatar",
+            "field_type": "media",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "email",
+            "label": "Email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "degrees",
+            "label": "Degrees",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "full_name",
+            "label": "Full Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "gender",
+            "label": "Gender",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "male",
+                "female",
+                "others"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "blood_group",
+            "label": "Blood Group",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "emergency_contact_relation",
+            "label": "Emergency Contact Relation",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "father",
+                "mother",
+                "sister",
+                "brother",
+                "spouse",
+                "others",
+                "son",
+                "daughter"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "emergency_contact_number",
+            "label": "Emergency Contact Number",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "salary",
+            "label": "Salary",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "employee_type",
+            "label": "Employee Type",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "Operational employee type for food-order chef/waiter tagging only — not App User auth role.",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "chef",
+                "manager",
+                "waiter",
+                "receptionist"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "ledger",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "food_order",
+            "relation": "has_many",
+            "type": "",
+            "known_as": "waiter"
+          },
+          {
+            "model": "role",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "food_order",
+            "relation": "has_many",
+            "type": "",
+            "known_as": "chef"
+          }
+        ]
+      },
+      {
+        "name": "food",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "description",
+            "label": "Description",
+            "field_type": "multiline",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "image",
+            "label": "Image",
+            "field_type": "media",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "reference_range",
+            "label": "Reference Range",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "measure_unit",
+            "label": "Measure Unit",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "mmol/l",
+                "mg/L",
+                "mg%",
+                "mg/dL",
+                "U/L",
+                "gm/L",
+                "%/9m/dL"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "short_code",
+            "label": "Short Code",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "price",
+            "label": "Price",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "sizes",
+            "label": "Sizes",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "size",
+                "label": "Size",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "sizes",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "price",
+                "label": "Price",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 3,
+                "parent_field": "sizes",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "making_cost",
+                "label": "Making Cost",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 4,
+                "parent_field": "sizes",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "separate_stock_item_id",
+                "label": "Separate Stock Item ID",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 5,
+                "parent_field": "sizes",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ]
+          },
+          {
+            "identifier": "is_addon",
+            "label": "Is Addon",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "separate_transaction_category_id",
+            "label": "Separate Transaction Category ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "current_status",
+            "label": "Current Status",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "food_order",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "addon",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "stock",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "food_category",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "food_category",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "image",
+            "label": "Image",
+            "field_type": "media",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "serial",
+            "label": "Serial",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "int",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "food",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "food_order",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "date",
+            "label": "Date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "total_amount",
+            "label": "Total Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "discounted_amount",
+            "label": "Discounted Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "discount_percentage",
+            "label": "Discount Percentage",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "paid_amount",
+            "label": "Paid Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "is_closed",
+            "label": "Is Closed",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "foods",
+            "label": "Foods",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "food_id",
+                "label": "Food ID",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "foods",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "size",
+                "label": "Size",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "foods",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "quantity",
+                "label": "Quantity",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "int",
+                "description": "",
+                "serial": 4,
+                "parent_field": "foods",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "price",
+                "label": "Price",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 5,
+                "parent_field": "foods",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "making_cost_that_time",
+                "label": "Making Cost That Time",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 6,
+                "parent_field": "foods",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "discount",
+                "label": "Discount",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 7,
+                "parent_field": "foods",
+                "sub_field_info": []
+              }
+            ]
+          },
+          {
+            "identifier": "stages",
+            "label": "Stages",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "employee_id",
+                "label": "Employee ID",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "stages",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "stage_level",
+                "label": "Stage Level",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "int",
+                "description": "",
+                "serial": 3,
+                "parent_field": "stages",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "stage",
+                "label": "Stage",
+                "field_type": "list",
+                "field_sub_type": "dropdown",
+                "input_type": "string",
+                "description": "",
+                "serial": 4,
+                "parent_field": "stages",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "cancelled",
+                    "order_confirmed",
+                    "delivered",
+                    "cooking",
+                    "ready_for_pickup",
+                    "picked_up",
+                    "out_for_delivery",
+                    "on_hold",
+                    "needs_review",
+                    "delivered",
+                    "preparing",
+                    "order_received"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "is_current_stage",
+                "label": "Is Current Stage",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "",
+                "serial": 5,
+                "parent_field": "stages",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "date_and_time",
+                "label": "Date And Time",
+                "field_type": "date",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 6,
+                "parent_field": "stages",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ]
+          },
+          {
+            "identifier": "additional_costs",
+            "label": "Additional Costs",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "amount",
+                "label": "Amount",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 2,
+                "parent_field": "additional_costs",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "cause",
+                "label": "Cause",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "additional_costs",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ]
+          },
+          {
+            "identifier": "is_due",
+            "label": "Is Due",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "is_home_delivery",
+            "label": "Is Home Delivery",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "table_no",
+            "label": "Table No",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "due_amount",
+            "label": "Due Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "collected_amount",
+            "label": "Collected Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 17,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "estimated_delivery_hour",
+            "label": "Estimated Delivery Hour",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 18,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "machine_identifier",
+            "label": "Machine Identifier",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 19,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "base_total_amount",
+            "label": "Base Total Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 20,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "order_no",
+            "label": "Order No",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 21,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "include_addon_price",
+            "label": "Include Addon Price",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 22,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "payment_method",
+            "label": "Payment Method",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 23,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "cash",
+                "bkash",
+                "online",
+                "due"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "discount_amount",
+            "label": "Discount Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 24,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "current_status",
+            "label": "Current Status",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 25,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "draft",
+                "processed"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "food",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "customer",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "ledger",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "location",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "employee",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "waiter"
+          },
+          {
+            "model": "employee",
+            "relation": "has_one",
+            "type": "",
+            "known_as": "chef"
+          },
+          {
+            "model": "stock_movement",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "ledger",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "description",
+            "label": "Description",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "date",
+            "label": "Date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "hidden",
+            "label": "Hidden",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "entry_type",
+            "label": "Entry Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "manual",
+                "auto"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "food_order_id",
+            "label": "Food Order ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "transaction_method",
+            "label": "Transaction Method",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "cash",
+                "payment",
+                "bank",
+                "bkash"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "transaction_amount",
+            "label": "Transaction Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "transaction_type",
+            "label": "Transaction Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 18,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "deposit",
+                "other_deposit",
+                "capital",
+                "collectable_due",
+                "expense",
+                "withdraw",
+                "salary",
+                "giveable_due",
+                "others",
+                "donation",
+                "initial_balance",
+                "food_order",
+                "food_profit"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "discount_percentage",
+            "label": "Discount Percentage",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "collectable_due",
+            "label": "Collectable Due",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 17,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "giveable_due",
+            "label": "Giveable Due",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 18,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "discount_amount",
+            "label": "Discount Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 19,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "base_total_amount",
+            "label": "Base Total Amount",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 20,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "note",
+            "label": "Note",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 21,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "connected_order_no",
+            "label": "Connected Order No",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 21,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "transaction_category",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "employee",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "food_order",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "stock_draft",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "bank_account",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "stock_movement",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "address",
+            "label": "Address",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "division",
+                "label": "Division",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "district",
+                "label": "District",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "area",
+                "label": "Area",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "full_address",
+                "label": "Full Address",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 4,
+                "parent_field": "address",
+                "sub_field_info": []
+              }
+            ]
+          },
+          {
+            "identifier": "type",
+            "label": "Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "table",
+                "counter",
+                "delivery",
+                "takeaway",
+                "outdoor"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "food_order",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "role",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "permissions",
+            "label": "Permissions",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "food_order",
+                "label": "Food Order",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "food",
+                "label": "Food",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "food_category",
+                "label": "Food Category",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "addon",
+                "label": "Addon",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 4,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "customer",
+                "label": "Customer",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 5,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "employee",
+                "label": "Employee",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 6,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "chef",
+                "label": "Chef",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 7,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "ledger",
+                "label": "Ledger",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 8,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "bank_account",
+                "label": "Bank Account",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 9,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "transaction_category",
+                "label": "Transaction Category",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 10,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "stock",
+                "label": "Stock",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 11,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "stock_draft",
+                "label": "Stock Draft",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 12,
+                "parent_field": "permissions",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "create",
+                    "read",
+                    "update",
+                    "delete",
+                    "field"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "model": "employee",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "stock",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "current_stock",
+            "label": "Current Stock",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "brand",
+            "label": "Brand",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "unit",
+            "label": "unit",
+            "field_type": "list",
+            "field_sub_type": "dropdown",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "piece",
+                "plate",
+                "bowl",
+                "cup",
+                "glass",
+                "portion",
+                "serving",
+                "set",
+                "dozen",
+                "kg",
+                "gm",
+                "litre",
+                "ml",
+                "bottle",
+                "can",
+                "packet",
+                "bag",
+                "box"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "auto_stock",
+            "label": "Auto Stock",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "stock_history",
+            "label": "Stock History",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "low_stock_threshold",
+            "label": "Low stock threshold",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "Alert when current_stock is at or below this value (optional).",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "is_active",
+            "label": "Is active",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "When false, hide from pickers and reports (optional).",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "sku",
+            "label": "sku",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "average_cost",
+            "label": "average_cost",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "last_purchase_cost",
+            "label": "last_purchase_cost",
+            "field_type": "number",
+            "field_sub_type": "",
+            "input_type": "double",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "stock_draft",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "food",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "stock_movement",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "stock_draft",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "stock_no",
+            "label": "Stock No",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "date",
+            "label": "Date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "stock_add",
+            "label": "Stock Add",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "stock_id",
+                "label": "Stock ID",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "stock_add",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "quantity",
+                "label": "Quantity",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 3,
+                "parent_field": "stock_add",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "amount",
+                "label": "Amount",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 4,
+                "parent_field": "stock_add",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "serial",
+                "label": "Serial",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "int",
+                "description": "",
+                "serial": 5,
+                "parent_field": "stock_add",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ]
+          },
+          {
+            "identifier": "stock_status",
+            "label": "Stock Status",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "draft",
+                "processed"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "stock_minus",
+            "label": "Stock Minus",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "stock_id",
+                "label": "Stock ID",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "stock_minus",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "quantity",
+                "label": "Quantity",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 3,
+                "parent_field": "stock_minus",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "amount",
+                "label": "Amount",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 4,
+                "parent_field": "stock_minus",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "serial",
+                "label": "Serial",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "int",
+                "description": "",
+                "serial": 5,
+                "parent_field": "stock_minus",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "model": "stock",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "ledger",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "stock_movement",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "stock_movement",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "source_id",
+            "label": "source_id",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Origin record id (order id, draft id, etc.).",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "note",
+            "label": "note",
+            "field_type": "multiline",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Optional free-form note.",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "invoice_no",
+            "label": "invoice_no",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Optional invoice or reference number.",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "direction",
+            "label": "direction",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "in",
+                "out"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "reason",
+            "label": "reason",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "source_type",
+            "label": "source_type",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "lines",
+            "label": "lines",
+            "field_type": "repeated",
+            "field_sub_type": "",
+            "input_type": "repeated",
+            "description": "",
+            "serial": 7,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "stock_id",
+                "label": "stock_id",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "lines",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "quantity",
+                "label": "quantity",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 3,
+                "parent_field": "lines",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "amount",
+                "label": "amount",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 4,
+                "parent_field": "lines",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "total_cost",
+                "label": "total_cost",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 5,
+                "parent_field": "lines",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "unit_cost",
+                "label": "unit_cost",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 6,
+                "parent_field": "lines",
+                "sub_field_info": [],
+                "validation": {
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "date",
+            "label": "date",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": [
+          {
+            "model": "stock_draft",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "ledger",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "stock",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          },
+          {
+            "model": "food_order",
+            "relation": "has_one",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "tenant",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Tenant Name",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "logo",
+            "label": "Logo",
+            "field_type": "media",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "Tenant Logo",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "slogan",
+            "label": "Slogan",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "email",
+            "label": "Email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 5,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "address",
+            "label": "Address",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 6,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "division",
+                "label": "Division",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "district",
+                "label": "District",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "area",
+                "label": "Area",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "address",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "full_address",
+                "label": "Full Address",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 4,
+                "parent_field": "address",
+                "sub_field_info": []
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "manager_phone",
+            "label": "Manager Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "bio",
+            "label": "Bio",
+            "field_type": "multiline",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 8,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "html",
+                "label": "Html",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "bio",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "markdown",
+                "label": "Markdown",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "bio",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "text",
+                "label": "Text",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "bio",
+                "sub_field_info": []
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "license_no",
+            "label": "License No",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 9,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "registration_no",
+            "label": "Registration No",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 10,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "website_address",
+            "label": "Website Address",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 11,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "settings",
+            "label": "Settings",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 12,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "body_margin",
+                "label": "Body Margin",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "header_margin",
+                "label": "Header Margin",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "report_without_header",
+                "label": "Report Without Header",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "",
+                "serial": 3,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "header_gap_size",
+                "label": "Header Gap Size",
+                "field_type": "number",
+                "field_sub_type": "",
+                "input_type": "double",
+                "description": "",
+                "serial": 4,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "individual_maintenance_mode",
+                "label": "Individual Maintenance Mode",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "",
+                "serial": 5,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "business_type",
+                "label": "Business Type",
+                "field_type": "list",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 6,
+                "parent_field": "settings",
+                "sub_field_info": [],
+                "validation": {
+                  "fixed_list_element_type": "string",
+                  "fixed_list_elements": [
+                    "diagnosis_center",
+                    "restaurant",
+                    "laboratory",
+                    "clinic"
+                  ],
+                  "hide": false,
+                  "is_email": false,
+                  "is_gallery": false,
+                  "is_multi_choice": false,
+                  "is_url": false,
+                  "required": false,
+                  "unique": false
+                }
+              },
+              {
+                "identifier": "manual_food_order_process",
+                "label": "Manual Food Order Process",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "",
+                "serial": 7,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "include_addon_billing",
+                "label": "Include Addon Billing",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "",
+                "serial": 8,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "admin_maintenance",
+                "label": "admin_maintenance",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "When true, staff admin (web + Flutter) shows maintenance gate",
+                "serial": 9,
+                "parent_field": "settings",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "mini_site_maintenance",
+                "label": "mini_site_maintenance",
+                "field_type": "boolean",
+                "field_sub_type": "",
+                "input_type": "bool",
+                "description": "When true, public mini-site shows maintenance gate",
+                "serial": 23,
+                "parent_field": "settings",
+                "sub_field_info": []
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_bank_account_id",
+            "label": "Default Bank Account ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 13,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_discount_category_id",
+            "label": "Default Discount Category ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 14,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_food_order_category_id",
+            "label": "Default Food Order Category ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 15,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_food_profit_category",
+            "label": "Default Food Profit Category",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 16,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_payment_due_category",
+            "label": "Default Payment Due Category",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 17,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_stock_buy_category",
+            "label": "Default Stock Buy Category",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 18,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_chef_id",
+            "label": "Default Chef ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 19,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_location_id",
+            "label": "Default Location ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 20,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_waiter_id",
+            "label": "Default Waiter ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 21,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "default_customer_id",
+            "label": "Default Customer ID",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 22,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "domain",
+            "label": "Domain",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 23,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "social_contact",
+            "label": "Social Contact",
+            "field_type": "object",
+            "field_sub_type": "",
+            "input_type": "object",
+            "description": "",
+            "serial": 24,
+            "parent_field": "",
+            "sub_field_info": [
+              {
+                "identifier": "facebook_link",
+                "label": "Facebook Link",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 1,
+                "parent_field": "social_contact",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "twitter_link",
+                "label": "Twitter Link",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 2,
+                "parent_field": "social_contact",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "order_number",
+                "label": "Order Number",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 3,
+                "parent_field": "social_contact",
+                "sub_field_info": []
+              },
+              {
+                "identifier": "google_maps_link",
+                "label": "Google Maps Link",
+                "field_type": "text",
+                "field_sub_type": "",
+                "input_type": "string",
+                "description": "",
+                "serial": 4,
+                "parent_field": "social_contact",
+                "sub_field_info": []
+              }
+            ],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "cover_images",
+            "label": "Cover Images",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 25,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "open_time",
+            "label": "Open Time",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 26,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "close_time",
+            "label": "Close Time",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 27,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          }
+        ],
+        "connections": []
+      },
+      {
+        "name": "transaction_category",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "name",
+            "label": "Name",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 1,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "type",
+            "label": "Type",
+            "field_type": "list",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 2,
+            "parent_field": "",
+            "sub_field_info": [],
+            "validation": {
+              "fixed_list_element_type": "string",
+              "fixed_list_elements": [
+                "deposit",
+                "expense"
+              ],
+              "hide": false,
+              "is_email": false,
+              "is_gallery": false,
+              "is_multi_choice": false,
+              "is_url": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "identifier": "short_code",
+            "label": "Short Code",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 3,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "is_invoice_category",
+            "label": "Is Invoice Category",
+            "field_type": "boolean",
+            "field_sub_type": "",
+            "input_type": "bool",
+            "description": "",
+            "serial": 4,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": [
+          {
+            "model": "ledger",
+            "relation": "has_many",
+            "type": "",
+            "known_as": ""
+          }
+        ]
+      },
+      {
+        "name": "users",
+        "single_page": false,
+        "is_common_model": false,
+        "fields": [
+          {
+            "identifier": "email",
+            "label": "Email",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "phone",
+            "label": "Phone",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "role",
+            "label": "Role",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "provider",
+            "label": "Provider",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "status",
+            "label": "Status",
+            "field_type": "text",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "created_at",
+            "label": "Created At",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          },
+          {
+            "identifier": "updated_at",
+            "label": "Updated At",
+            "field_type": "date",
+            "field_sub_type": "",
+            "input_type": "string",
+            "description": "",
+            "serial": 0,
+            "parent_field": "",
+            "sub_field_info": []
+          }
+        ],
+        "connections": []
+      }
+    ]
+  }
+}
