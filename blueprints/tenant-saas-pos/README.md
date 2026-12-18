@@ -1,11 +1,11 @@
 # Tenant SaaS POS
 
-Per-tenant **separate-database** SaaS / POS Blueprint derived from **Rosna**.
+Per-tenant **separate-database** SaaS / POS Blueprint.
 
 | | |
 |--|--|
 | **Slug** | `tenant-saas-pos` |
-| **Source proof** | Rosna |
+| **Source proof** | Public POS schema |
 | **SDK** | JavaScript |
 | **Editions** | Pro |
 | **Project type** | `saas` + `per_tenant_separate_database: true` |

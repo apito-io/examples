@@ -1,7 +1,7 @@
 {
   "id": "tenant-saas-pos",
   "name": "Tenant SaaS POS",
-  "description": "Per-tenant separate-database SaaS/POS Blueprint derived from Rosna",
+  "description": "Per-tenant separate-database SaaS/POS Blueprint",
   "schema": {
     "models": [
       {

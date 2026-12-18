@@ -1,11 +1,11 @@
 # Flutter Finance
 
-Flutter EMI / finance SaaS Blueprint derived from **Kisti**.
+Flutter EMI / finance SaaS Blueprint.
 
 | | |
 |--|--|
 | **Slug** | `flutter-finance` |
-| **Source proof** | Kisti |
+| **Source proof** | Public finance schema |
 | **SDK** | Flutter (`flutter_admin_sdk` — **not on pub.dev**; use monorepo / GitHub) |
 | **Editions** | Free Cloud, Pro |
 | **Project type** | `saas` (`tenant_model: tenant`) |

@@ -50,8 +50,8 @@ School, restaurant, hospital, and ecommerce channels follow this same path when 
 | Slug | Source proof | Stack | Editions | Project type |
 |------|--------------|-------|----------|--------------|
 | [`newspaper-cms`](blueprints/newspaper-cms/) | Chikly Newspaper | Astro + JS SDK | Open Source, Free Cloud, Pro | `general` |
-| [`flutter-finance`](blueprints/flutter-finance/) | Kisti | Flutter + Flutter SDK | Free Cloud, Pro | `saas` |
-| [`tenant-saas-pos`](blueprints/tenant-saas-pos/) | Rosna | Astro + JS SDK | Pro | `saas` (per-tenant DB) |
+| [`flutter-finance`](blueprints/flutter-finance/) | Public finance schema | Flutter + Flutter SDK | Free Cloud, Pro | `saas` |
+| [`tenant-saas-pos`](blueprints/tenant-saas-pos/) | Public POS schema | Astro + JS SDK | Pro | `saas` (per-tenant DB) |
 | [`mcp-saas`](blueprints/mcp-saas/) | Apito MCP | Astro + JS SDK | Free Cloud, Pro | `saas` (shared DB) |
 
 ## Sync with the CLI

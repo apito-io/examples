@@ -1,10 +1,10 @@
 name: "Tenant SaaS POS"
 slug: "tenant-saas-pos"
-description: "Per-tenant separate-database SaaS/POS Blueprint derived from Rosna"
+description: "Per-tenant separate-database SaaS/POS Blueprint"
 project_type: "saas"
 tenant_model: "tenant"
 per_tenant_separate_database: true
 version: "1.0.0"
-source_proof: "Rosna"
+source_proof: "Public POS schema"
 sdk: "javascript"
 editions: "Pro"

@@ -1,7 +1,7 @@
 {
   "id": "flutter-finance",
   "name": "Flutter Finance",
-  "description": "Flutter EMI/finance SaaS Blueprint derived from Kisti",
+  "description": "Flutter EMI/finance SaaS Blueprint",
   "schema": {
     "models": [
       {
